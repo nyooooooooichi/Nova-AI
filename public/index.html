@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="NOVA AI — 思考を、もっと自由に。">
+  <title>NOVA AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span>N</span></div>
+        <div class="brand-name">NOVA<span>AI</span></div>
+        <button class="icon-button mobile-close" id="closeSidebar" aria-label="メニューを閉じる">×</button>
+      </div>
+
+      <button class="new-chat" id="newChat"><span class="plus">＋</span> 新しいチャット</button>
+
+      <div class="side-label">WORKSPACE</div>
+      <div class="history-list" id="historyList">
+        <div class="empty-history">会話はここに表示されます</div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="profile">
+          <div class="avatar">N</div>
+          <div class="profile-copy"><strong>NOVA AI</strong><span>Personal workspace</span></div>
+          <span class="status-dot"></span>
+        </div>
+        <div class="side-footer">NOVA AI <span>•</span> EARLY ACCESS</div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="openSidebar" aria-label="メニュー">☰</button>
+        <div class="topbar-title">NOVA AI <span class="model-tag">ASSISTANT</span></div>
+        <button class="top-action" id="clearChat" title="現在の会話をクリア">クリア</button>
+      </header>
+
+      <section class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="orb-wrap"><div class="orb"></div><div class="orb-ring"></div></div>
+          <div class="eyebrow"><span></span> YOUR INTELLIGENCE SPACE</div>
+          <h1>何をお手伝いしましょうか？</h1>
+          <p class="welcome-sub">アイデアも、疑問も、難しい課題も。<br>ここから一緒に考えましょう。</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="新しいサービスのアイデアを5つ考えて。実現方法も教えて。"><span class="suggestion-icon">✦</span><span><b>アイデアを生み出す</b><small>新しい企画や発想を広げる</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="JavaScript初心者向けに、変数と関数の違いを例付きで説明して。"><span class="suggestion-icon">⌘</span><span><b>学習をサポート</b><small>難しいことをわかりやすく</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="毎日の作業を効率化する方法を一緒に考えて。"><span class="suggestion-icon">◈</span><span><b>問題を解決する</b><small>考えを整理して答えを見つける</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="スマホとPCの両方で使えるWebアプリの設計案を作って。"><span class="suggestion-icon">▣</span><span><b>何かを作る</b><small>コードや制作をサポート</small></span><span class="suggestion-arrow">↗</span></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-area">
+        <form class="composer" id="chatForm">
+          <textarea id="promptInput" rows="1" maxlength="12000" placeholder="NOVA AI にメッセージを送信..." aria-label="メッセージ"></textarea>
+          <div class="composer-bottom">
+            <div class="composer-hint"><span class="sparkle">✧</span> あなたの思考を、次のステージへ。</div>
+            <button class="send-button" id="sendButton" type="submit" aria-label="送信"><span>↑</span></button>
+          </div>
+        </form>
+        <p class="disclaimer">NOVA AI はAIによって生成された回答を表示します。重要な情報は必ず確認してください。</p>
+      </footer>
+    </main>
+  </div>
+  <div class="mobile-scrim" id="scrim"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
